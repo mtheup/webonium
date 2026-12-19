@@ -57,6 +57,7 @@ mkdeb webonium-shell "webonium-daemon (= $VERSION)" "WeboniumOS launcher interfa
 
 # webonium-session: how the graphical session starts
 t="$WORK/session"; cp -a "$ROOT/packaging/session/." "$t/"
+chmod 755 "$t/etc/xdg/labwc/autostart"   # the upload through the website drops this bit
 mkdeb webonium-session "webonium-daemon (= $VERSION), webonium-shell (= $VERSION), labwc, chromium, curl, dbus-user-session, libpam-systemd" \
   "WeboniumOS graphical session
  Starts labwc and shows the WeboniumOS shell for the webonium user on tty1." "$t"
