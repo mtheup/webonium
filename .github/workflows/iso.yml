@@ -21,7 +21,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.1.0~dev${GITHUB_RUN_NUMBER}"; fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Build .deb packages
-        run: packaging/build-debs.sh "${{ steps.ver.outputs.version }}" "$PWD/dist-debs"
+        run: bash packaging/build-debs.sh "${{ steps.ver.outputs.version }}" "$PWD/dist-debs"
       - uses: actions/upload-artifact@v4
         with:
           name: debs
@@ -43,7 +43,7 @@ jobs:
           apt-get install -y curl ca-certificates
           apt-get install -y ./debs/webonium-daemon_*.deb ./debs/webonium-shell_*.deb
       - name: Smoke test
-        run: packaging/smoke-test.sh examples
+        run: bash packaging/smoke-test.sh examples
 
   iso:
     needs: [debs, smoke]
@@ -54,6 +54,8 @@ jobs:
         with:
           name: debs
           path: iso/config/packages.chroot
+      - name: Restore executable bits (lost when files are uploaded through the website)
+        run: chmod +x iso/auto/config packaging/*.sh
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
