@@ -1,0 +1,82 @@
+name: ISO
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  debs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Version
+        id: ver
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="0.1.0~dev${GITHUB_RUN_NUMBER}"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Build .deb packages
+        run: packaging/build-debs.sh "${{ steps.ver.outputs.version }}" "$PWD/dist-debs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debs
+          path: dist-debs/*.deb
+
+  smoke:
+    needs: debs
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: debs
+          path: debs
+      - name: Install the packages in a clean Debian
+        run: |
+          apt-get update
+          apt-get install -y curl ca-certificates
+          apt-get install -y ./debs/webonium-daemon_*.deb ./debs/webonium-shell_*.deb
+      - name: Smoke test
+        run: packaging/smoke-test.sh examples
+
+  iso:
+    needs: [debs, smoke]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: debs
+          path: iso/config/packages.chroot
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Build the ISO (Debian trixie container)
+        run: |
+          docker run --rm --privileged -v "$PWD/iso:/iso" -w /iso debian:trixie bash -euxc '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y live-build debootstrap squashfs-tools xorriso \
+              grub-efi-amd64-bin grub-pc-bin mtools dosfstools syslinux syslinux-common isolinux
+            lb clean --purge || true
+            lb config
+            lb build
+          '
+          ls -lh iso/*.iso
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weboniumos-iso
+          path: |
+            iso/*.iso
+            iso/*.iso.sha256sum
+          retention-days: 14
+          compression-level: 0
+      - name: Show the log if the build failed
+        if: failure()
+        run: tail -n 100 iso/build.log || true
