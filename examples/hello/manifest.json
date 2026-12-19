@@ -1,0 +1,12 @@
+{
+  "id": "org.webonium.hello",
+  "name": { "en": "Hello", "pt-BR": "Olá" },
+  "description": { "en": "The smallest Webonium app.", "pt-BR": "O menor app do Webonium." },
+  "version": "1.0.0",
+  "publisher": "WeboniumOS",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "window": { "width": 520, "height": 360, "resizable": true },
+  "permissions": [],
+  "minApiVersion": "1"
+}

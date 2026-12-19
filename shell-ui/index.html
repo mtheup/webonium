@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeboniumOS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 id="t-title">Apps</h1>
+    <input id="search" type="search" autocomplete="off">
+    <button id="open-install" class="primary"></button>
+  </header>
+
+  <main>
+    <div id="grid" class="grid" role="list"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer class="shelf">
+    <span class="brand">Webonium<b>OS</b></span>
+    <span id="count"></span>
+    <time id="clock"></time>
+  </footer>
+
+  <dialog id="dlg-install">
+    <form method="dialog" id="form-install">
+      <h2 id="t-install-title"></h2>
+      <label><span id="t-url"></span><input id="in-url" type="url" required placeholder="https://"></label>
+      <label><span id="t-sha"></span><input id="in-sha" type="text" pattern="[0-9a-fA-F]{64}" placeholder="optional"></label>
+      <p id="install-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="cancel-install"></button>
+        <button type="submit" class="primary" id="go-install"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-approve">
+    <h2 id="ap-title"></h2>
+    <p id="ap-meta" class="meta"></p>
+    <p id="ap-desc"></p>
+    <h3 id="ap-perm-title"></h3>
+    <ul id="ap-perms" class="perms"></ul>
+    <p id="ap-source" class="meta"></p>
+    <div class="actions">
+      <button type="button" id="ap-deny"></button>
+      <button type="button" class="primary" id="ap-ok"></button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-remove">
+    <h2 id="rm-title"></h2>
+    <p id="rm-text"></p>
+    <div class="actions">
+      <button type="button" id="rm-cancel"></button>
+      <button type="button" class="danger" id="rm-ok"></button>
+    </div>
+  </dialog>
+
+  <output id="toast" role="status"></output>
+</body>
+</html>

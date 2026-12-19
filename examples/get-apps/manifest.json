@@ -1,0 +1,11 @@
+{
+  "id": "org.webonium.getapps",
+  "name": { "en": "Get apps", "pt-BR": "Obter apps" },
+  "description": { "en": "Install apps from the internet and see what is installed.", "pt-BR": "Instale apps da internet e veja o que está instalado." },
+  "version": "1.0.0",
+  "publisher": "WeboniumOS",
+  "entry": "index.html",
+  "window": { "width": 640, "height": 520, "resizable": true },
+  "permissions": ["apps.list"],
+  "minApiVersion": "1"
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get apps</title>
+  <script src="/__webonium/config.js"></script>
+  <script type="module" src="app.js"></script>
+  <style>
+    body{font-family:"Noto Sans",system-ui,sans-serif;margin:32px;color:#17252d;max-width:60ch}
+    input{width:100%;padding:9px 12px;border:1px solid #b7c4cb;border-radius:6px;font:inherit;margin:6px 0 12px}
+    button{padding:9px 16px;border:0;border-radius:6px;background:#0b7a82;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6}
+    #status{min-height:1.5em;color:#55666f}
+  </style>
+</head>
+<body>
+  <h1 id="h"></h1>
+  <label><span id="lbl"></span><input id="url" type="url" placeholder="https://"></label>
+  <button id="go"></button>
+  <p id="status" role="status"></p>
+  <h2 id="h2"></h2>
+  <ul id="list"></ul>
+</body>
+</html>
