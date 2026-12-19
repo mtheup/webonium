@@ -1,6 +1,8 @@
 #!/bin/sh
 # Runs when the labwc session starts: wait for the Webonium service, then show the shell.
 (
+  # The daemon is a systemd user service; start it ourselves if it is not up yet.
+  systemctl --user start webonium-daemon.service 2>/dev/null
   for _ in $(seq 1 100); do
     curl -fs -o /dev/null http://127.0.0.1:7071/shell/ && break
     sleep 0.3
@@ -9,5 +11,7 @@
   mkdir -p "$profile"
   exec chromium --app=http://127.0.0.1:7071/shell/ --start-fullscreen \
     --user-data-dir="$profile" --no-first-run --no-default-browser-check \
-    --ozone-platform=wayland --disable-features=Translate
+    --ozone-platform=wayland --disable-gpu --password-store=basic \
+    --noerrdialogs --disable-session-crashed-bubble --disable-features=Translate \
+    > "$HOME/webonium-shell.log" 2>&1
 ) &

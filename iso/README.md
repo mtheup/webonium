@@ -11,9 +11,14 @@ a Debian trixie container. The result is an artifact named `weboniumos-iso`.
 1. The live image creates the user `webonium` (boot option `username=webonium`)
    with language pt-BR, Brazilian keyboard and time zone America/Sao_Paulo.
 2. `getty@tty1` logs that user in automatically (`autologin.conf`).
-3. `/etc/profile.d/webonium-session.sh` (package `webonium-session`) starts `labwc`.
+3. `/etc/profile.d/webonium-session.sh` (package `webonium-session`) starts `labwc`
+   with software rendering. If it crashes you get a prompt (not a restart loop) and
+   the logs `~/webonium-session.log` and `~/webonium-shell.log`.
 4. `labwc` runs `/etc/xdg/labwc/autostart`, which waits for `webonium-daemon`
    (a systemd user service) and opens the shell in Chromium, full screen.
+
+The boot menu entry "fail-safe mode" logs in as `webonium` too, but starts no
+graphical session (text console), which is the way to debug problems.
 
 To use English instead, edit the boot line (press `e` in the GRUB menu) and
 change `locales=pt_BR.UTF-8` to `locales=en_US.UTF-8`.

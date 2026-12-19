@@ -18,4 +18,5 @@ lb config noauto \
 	--iso-volume "WeboniumOS" \
 	--image-name "weboniumos" \
 	--bootappend-live "boot=live components quiet username=webonium hostname=weboniumos locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo" \
+	--bootappend-live-failsafe "boot=live components username=webonium hostname=weboniumos locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo webonium.nosession nomodeset noapic noapm nodma nomce nolapic nosmp" \
 	"${@}"
