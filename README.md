@@ -20,9 +20,15 @@ Early development. What works today and is tested (`make test`):
 - Each app on its own origin with a strict CSP
 - `webonium` CLI, JavaScript SDK, launcher UI with install/remove dialogs
 
-Not done yet: the ISO and Debian packages, the GTK shell host (an untested
-prototype is in `shell-host/`), Wi-Fi / audio / power API modules, package
-signing, the Settings and Files apps.
+Milestone M2 (written, partly tested): `.deb` packages (built and installed in
+a test, smoke test passes), a live-build configuration and a GitHub Actions
+workflow (`.github/workflows/iso.yml`) that builds the bootable ISO. The ISO
+itself has **not been booted yet**; expect to fix things after the first test.
+See [iso/README.md](iso/README.md).
+
+Not done yet: installer (Calamares), the GTK shell host (an untested prototype
+is in `shell-host/`), Wi-Fi / audio / power API modules, package signing, the
+Settings and Files apps.
 
 ## Try it
 
@@ -50,7 +56,8 @@ Read [docs/appw.md](docs/appw.md) to build your own app.
 | `shell-ui/` | the launcher |
 | `shell-host/` | experimental GTK window for the shell |
 | `examples/` | sample apps |
-| `iso/`, `packaging/` | placeholders for milestone M2 |
+| `packaging/` | scripts that build the `.deb` packages and the smoke test |
+| `iso/` | live-build configuration of the ISO |
 
 ---
 
@@ -72,7 +79,13 @@ daemon com API local e permissões por app, pedido de instalação aprovado pelo
 usuário na shell, cada app em sua própria origem com CSP rígida, CLI `webonium`,
 SDK JavaScript e launcher.
 
-Ainda não existe: ISO e pacotes `.deb`, o host GTK da shell (há um protótipo
+Marco M2 (escrito, testado em parte): pacotes `.deb` (gerados e instalados em
+teste, o smoke test passa), configuração do live-build e workflow do GitHub
+Actions (`.github/workflows/iso.yml`) que gera a ISO. **A ISO ainda não foi
+iniciada (boot) em lugar nenhum**: espere ajustes depois do primeiro teste.
+Veja [iso/README.md](iso/README.md).
+
+Ainda não existe: instalador (Calamares), o host GTK da shell (há um protótipo
 não testado), módulos de Wi-Fi, áudio e energia, assinatura de pacotes, apps de
 Configurações e Arquivos.
 

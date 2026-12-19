@@ -1,0 +1,20 @@
+# Our own packages come from config/packages.chroot (built by packaging/build-debs.sh)
+webonium-desktop
+
+# Base system
+sudo
+curl
+ca-certificates
+locales-all
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+
+# Hardware
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+wpasupplicant

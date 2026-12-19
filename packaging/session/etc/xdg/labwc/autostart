@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs when the labwc session starts: wait for the Webonium service, then show the shell.
+(
+  for _ in $(seq 1 100); do
+    curl -fs -o /dev/null http://127.0.0.1:7071/shell/ && break
+    sleep 0.3
+  done
+  profile="$HOME/.local/share/webonium/profiles/shell"
+  mkdir -p "$profile"
+  exec chromium --app=http://127.0.0.1:7071/shell/ --start-fullscreen \
+    --user-data-dir="$profile" --no-first-run --no-default-browser-check \
+    --ozone-platform=wayland --disable-features=Translate
+) &
