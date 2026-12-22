@@ -14,9 +14,10 @@ import (
 	"weboniumos/internal/appw"
 	"weboniumos/internal/paths"
 	"weboniumos/internal/runtime"
+	"weboniumos/internal/system"
 )
 
-var version = "0.1.0-dev"
+var version = "0.2.0-dev"
 
 func main() {
 	apiAddr := flag.String("api", "127.0.0.1:7071", "address of the system API and shell")
@@ -39,7 +40,7 @@ func main() {
 	origin := "http://127.0.0.1:" + apiPort
 
 	srv := &api.Server{
-		Store: store, Auth: auth, Events: api.NewBroker(), APIOrigin: origin,
+		Store: store, Auth: auth, Events: api.NewBroker(), Sys: system.New(), APIOrigin: origin,
 		AppsAddr: *appsAddr, ShellDir: *shellDir, Version: version, Language: *lang,
 		AllowedHosts: []string{"127.0.0.1:" + apiPort, "localhost:" + apiPort},
 	}

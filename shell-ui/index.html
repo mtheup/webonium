@@ -23,6 +23,9 @@
   <footer class="shelf">
     <span class="brand">Webonium<b>OS</b></span>
     <span id="count"></span>
+    <button id="panel-toggle" class="status" aria-haspopup="true" aria-expanded="false">
+      <span id="st-wifi"></span><span id="st-vol"></span><span id="st-bat"></span>
+    </button>
     <time id="clock"></time>
   </footer>
 
@@ -58,6 +61,57 @@
     <div class="actions">
       <button type="button" id="rm-cancel"></button>
       <button type="button" class="danger" id="rm-ok"></button>
+    </div>
+  </dialog>
+
+  <section id="panel" class="panel" hidden>
+    <div class="prow" id="row-vol">
+      <label for="vol" id="l-vol"></label>
+      <input id="vol" type="range" min="0" max="100">
+      <button id="mute" type="button"></button>
+    </div>
+    <div class="prow" id="row-bright">
+      <label for="bright" id="l-bright"></label>
+      <input id="bright" type="range" min="1" max="100">
+    </div>
+    <div class="psect">
+      <div class="phead">
+        <h3 id="h-wifi"></h3>
+        <button id="wifi-toggle" type="button"></button>
+        <button id="wifi-scan" type="button"></button>
+      </div>
+      <p id="wifi-msg" class="meta"></p>
+      <ul id="wifi-list" class="wifi"></ul>
+    </div>
+    <div class="psect" id="sect-notes">
+      <div class="phead"><h3 id="h-notes"></h3><button id="notes-clear" type="button"></button></div>
+      <ul id="notes" class="notes"></ul>
+    </div>
+    <div class="psect power">
+      <button id="pw-suspend" type="button"></button>
+      <button id="pw-reboot" type="button"></button>
+      <button id="pw-off" type="button" class="danger"></button>
+    </div>
+  </section>
+
+  <dialog id="dlg-wifi">
+    <form method="dialog" id="form-wifi">
+      <h2 id="wf-title"></h2>
+      <label><span id="wf-pass-l"></span><input id="wf-pass" type="password" autocomplete="off" maxlength="63"></label>
+      <p id="wf-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="wf-cancel"></button>
+        <button type="submit" class="primary" id="wf-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-power">
+    <h2 id="pwd-title"></h2>
+    <p id="pwd-text"></p>
+    <div class="actions">
+      <button type="button" id="pwd-cancel"></button>
+      <button type="button" class="danger" id="pwd-ok"></button>
     </div>
   </dialog>
 

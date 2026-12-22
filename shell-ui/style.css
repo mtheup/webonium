@@ -75,3 +75,28 @@ dialog label span { display: block; margin-bottom: 4px; color: var(--muted); }
 }
 #toast.show { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+/* ---- quick settings ---- */
+.shelf .status { display: flex; gap: 14px; background: transparent; border: 0; color: inherit; padding: 6px 10px; margin-left: auto; font-size: 0.85rem; }
+.shelf .status:hover { background: rgba(255, 255, 255, 0.1); }
+.shelf .status span:empty { display: none; }
+.shelf .status + time { margin-left: 0; }
+.panel {
+  position: fixed; right: 16px; bottom: 64px; z-index: 20; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 90px);
+  overflow: auto; background: var(--tile); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+.panel[hidden], .prow[hidden] { display: none; }
+.prow { display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; }
+.prow input[type="range"] { padding: 0; accent-color: var(--teal); }
+.psect { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.phead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.phead h3 { flex: 1; margin: 0; font-size: 0.95rem; }
+.phead button, .prow button { padding: 4px 10px; font-size: 0.82rem; }
+.wifi, .notes { list-style: none; margin: 0; padding: 0; }
+.wifi button { display: flex; justify-content: space-between; gap: 10px; width: 100%; border: 0; border-radius: 4px; background: transparent; text-align: left; padding: 8px; }
+.wifi button:hover { background: var(--alloy); }
+.notes li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; font-size: 0.9rem; }
+.notes li button { border: 0; background: transparent; color: var(--muted); padding: 2px 6px; }
+.power { display: flex; gap: 8px; }
+.power button { flex: 1; }

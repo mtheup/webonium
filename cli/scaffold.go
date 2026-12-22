@@ -25,7 +25,7 @@ func scaffold(dir string) error {
   "version": "0.1.0",
   "entry": "index.html",
   "window": { "width": 800, "height": 560, "resizable": true },
-  "permissions": [],
+  "permissions": ["notifications"],
   "minApiVersion": "1"
 }
 `,
@@ -47,9 +47,7 @@ func scaffold(dir string) error {
 		"app.js": `import webonium from "/__webonium/sdk.js";
 
 document.getElementById("hi").addEventListener("click", () => {
-  webonium.system.info().then((i) => {
-    document.body.append(i.name + " " + i.version);
-  });
+  webonium.notifications.send({ title: "Hello", body: "Hello from WeboniumOS" });
 });
 `,
 	}

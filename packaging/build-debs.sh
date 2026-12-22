@@ -4,7 +4,7 @@
 # Needs: go, node/npm, dpkg-deb.
 set -euo pipefail
 
-VERSION="${1:-0.1.0}"
+VERSION="${1:-0.2.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${2:-$ROOT/dist-debs}"
 WORK="$(mktemp -d)"
@@ -64,7 +64,7 @@ mkdeb webonium-session "webonium-daemon (= $VERSION), webonium-shell (= $VERSION
 
 # webonium-desktop: everything a desktop needs
 t="$WORK/desktop"; mkdir -p "$t"
-mkdeb webonium-desktop "webonium-session (= $VERSION), network-manager, pipewire, pipewire-pulse, wireplumber, fonts-noto, fonts-noto-color-emoji, xwayland, libgl1-mesa-dri" \
+mkdeb webonium-desktop "webonium-session (= $VERSION), network-manager, pipewire, pipewire-pulse, wireplumber, fonts-noto, fonts-noto-color-emoji, xwayland, libgl1-mesa-dri, brightnessctl, polkitd" \
   "WeboniumOS desktop (metapackage)
  Installs the WeboniumOS session, networking, sound and fonts." "$t"
 

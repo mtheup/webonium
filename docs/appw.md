@@ -33,9 +33,21 @@ my-app.appw
 `network.manage`, `audio`, `display`, `power`, `bluetooth`, `clipboard`,
 `apps.list`, `apps.manage`.
 
-Today the system enforces `network` (without it the app's page cannot contact
-the internet), `apps.list` and `apps.manage`. The others are declared and shown
-to the user already; the matching API modules arrive in the next milestones.
+Every permission is enforced by the daemon (version 0.2). Without the permission
+the API answers `403`.
+
+| Permission | What the app can do | SDK |
+|---|---|---|
+| `network` | its page can reach the internet | (browser `fetch`) |
+| `network.manage` | see and change Wi-Fi | `webonium.network.*` |
+| `audio` | read and set volume, mute | `webonium.audio.*` |
+| `display` | read and set brightness | `webonium.display.*` |
+| `power` | battery level; shut down, restart, sleep | `webonium.power.*` |
+| `notifications` | show a notification | `webonium.notifications.send()` |
+| `apps.list`, `apps.manage` | see / install, update, remove, launch apps | `webonium.apps.*` |
+
+Not implemented yet: `storage` (an app already has its own private browser
+storage), `files.read`, `files.write`, `bluetooth`, `clipboard`.
 
 ### Installing, like on Windows
 
@@ -91,8 +103,9 @@ seção em inglês acima. O que muda é só o jeito de usar:
 | Atualizar | `webonium app update <id> <arquivo ou url>` (versões mais antigas são recusadas) |
 | Remover | `webonium app remove <id>` (`--keep-data` mantém os dados do app) |
 
-Hoje o sistema já aplica as permissões `network`, `apps.list` e `apps.manage`.
-As demais são declaradas e mostradas ao usuário, e os módulos de API
-correspondentes chegam nos próximos marcos. **A assinatura de pacotes ainda não
+Na versão 0.2 o daemon aplica as permissões `network`, `network.manage`,
+`audio`, `display`, `power`, `notifications`, `apps.list` e `apps.manage`
+(sem a permissão a API responde `403`). Ainda não existem `files.read`,
+`files.write`, `bluetooth` e `clipboard`. **A assinatura de pacotes ainda não
 existe**: todo app é registrado como `signed: false`, então só instale `.appw`
 de fontes em que você confia.

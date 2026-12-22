@@ -29,6 +29,12 @@ curl -fs --resolve org.webonium.hello.apps.localhost:7070:127.0.0.1 \
   http://org.webonium.hello.apps.localhost:7070/__webonium/sdk.js | grep -q "WeboniumError"
 echo "ok: app and SDK are served on the app origin"
 
+TOKEN="$(cat "$RUN/webonium/cli.token")"
+curl -fs -H "Authorization: Bearer $TOKEN" http://127.0.0.1:7071/v1/power | grep -q '"battery"'
+code="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" http://127.0.0.1:7071/v1/audio)"
+test "$code" = 200 -o "$code" = 503   # 503 = no wpctl in this container, which is fine
+echo "ok: system API answers (power, audio)"
+
 as "webonium app remove org.webonium.hello"
 ! as "webonium app list" | grep -q org.webonium.hello
 echo "ok: app removed"

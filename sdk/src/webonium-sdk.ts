@@ -165,8 +165,50 @@ const apps = {
   },
 };
 
+export interface Audio { /** 0 to 1 */ volume: number; muted: boolean }
+export interface Display { available: boolean; /** percent, 1 to 100 */ brightness: number }
+export interface Battery { present: boolean; percent: number; status: string; charging: boolean }
+export interface NetworkState { online: boolean; type?: "wifi" | "ethernet" | string; connection?: string; wifiEnabled: boolean }
+export interface WifiNetwork { ssid: string; /** 0 to 100 */ signal: number; security: string; secured: boolean; inUse: boolean }
+
 const system = {
   info: () => request<SystemInfo>("GET", "/v1/system/info"),
+};
+
+/** Output volume. Needs "audio". */
+const audio = {
+  get: () => request<Audio>("GET", "/v1/audio"),
+  /** Set volume (0 to 1) and/or mute. */
+  set: (change: { volume?: number; muted?: boolean }) => request<Audio>("POST", "/v1/audio", change),
+};
+
+/** Screen brightness. Needs "display". `available` is false on machines without a backlight. */
+const display = {
+  get: () => request<Display>("GET", "/v1/display"),
+  setBrightness: (percent: number) => request<Display>("POST", "/v1/display", { brightness: percent }),
+};
+
+/** Battery and shutdown. Needs "power". */
+const power = {
+  battery: async () => (await request<{ battery: Battery }>("GET", "/v1/power")).battery,
+  shutdown: () => request<void>("POST", "/v1/power/poweroff"),
+  restart: () => request<void>("POST", "/v1/power/reboot"),
+  suspend: () => request<void>("POST", "/v1/power/suspend"),
+};
+
+/** Wi-Fi and connection state. Needs "network.manage". */
+const network = {
+  status: () => request<NetworkState>("GET", "/v1/network"),
+  wifiList: () => request<WifiNetwork[]>("GET", "/v1/network/wifi"),
+  /** Join a network. Leave the password out for open or already saved networks. */
+  wifiConnect: (ssid: string, password?: string) =>
+    request<{ status: string }>("POST", "/v1/network/wifi/connect", { ssid, password }),
+  wifiSetEnabled: (enabled: boolean) => request<{ enabled: boolean }>("POST", "/v1/network/wifi/radio", { enabled }),
+};
+
+/** Show a notification to the user. Needs "notifications". */
+const notifications = {
+  send: (n: { title: string; body?: string }) => request<{ id: string }>("POST", "/v1/notifications", n),
 };
 
 const webonium = {
@@ -180,6 +222,11 @@ const webonium = {
   me: () => request<{ subject: string; permissions: string[] }>("GET", "/v1/me"),
   system,
   apps,
+  audio,
+  display,
+  power,
+  network,
+  notifications,
 };
 
 export default webonium;

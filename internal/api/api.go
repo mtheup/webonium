@@ -16,16 +16,18 @@ import (
 
 	"weboniumos/internal/appw"
 	"weboniumos/internal/runtime"
+	"weboniumos/internal/system"
 )
 
 type Server struct {
 	Store        *appw.Store
 	Auth         *runtime.Auth
 	Events       *Broker
-	APIOrigin    string   // http://127.0.0.1:7071
-	AppsAddr     string   // 127.0.0.1:7070
-	ShellDir     string   // static files of the shell UI
-	AllowedHosts []string // Host headers accepted (DNS-rebinding guard); empty = any
+	Sys          *system.System // hardware access; nil means "not available"
+	APIOrigin    string         // http://127.0.0.1:7071
+	AppsAddr     string         // 127.0.0.1:7070
+	ShellDir     string         // static files of the shell UI
+	AllowedHosts []string       // Host headers accepted (DNS-rebinding guard); empty = any
 	Version      string
 	Language     string
 	installs     installs
@@ -157,6 +159,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/installs/{rid}", s.route("", s.getInstall))
 	mux.HandleFunc("POST /v1/installs/{rid}/approve", s.route("", s.decideInstall(true)))
 	mux.HandleFunc("POST /v1/installs/{rid}/deny", s.route("", s.decideInstall(false)))
+
+	s.systemRoutes(mux)
 
 	mux.HandleFunc("/shell/", s.shell)
 	mux.HandleFunc("/{$}", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/shell/", http.StatusFound) })

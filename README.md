@@ -85,6 +85,11 @@ Actions (`.github/workflows/iso.yml`) que gera a ISO. **A ISO ainda não foi
 iniciada (boot) em lugar nenhum**: espere ajustes depois do primeiro teste.
 Veja [iso/README.md](iso/README.md).
 
+Versão 0.2: módulos de sistema na API (Wi-Fi, volume, brilho, bateria e
+energia, notificações) com permissões por app, e um painel de configurações
+rápidas na shell. O painel ainda não foi testado em hardware real nem num
+navegador de verdade.
+
 Ainda não existe: instalador (Calamares), o host GTK da shell (há um protótipo
 não testado), módulos de Wi-Fi, áudio e energia, assinatura de pacotes, apps de
 Configurações e Arquivos.
